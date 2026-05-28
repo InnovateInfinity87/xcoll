@@ -1,12 +1,9 @@
 # copyright ############################### #
 # This file is part of the Xcoll package.   #
-# Copyright (c) CERN, 2025.                 #
+# Copyright (c) CERN, 2026.                 #
 # ######################################### #
 
 import pytest
-
-import xtrack as xt
-import xcoll as xc
 from xcoll.accessors import XcollAccessor
 
 
@@ -154,6 +151,7 @@ def test_accessor(outer_is_instance, inner_is_instance, extra_elements):
     assert db.get('el1').get('b') == 5000
     assert db.get('el2').get('b') == 5000
     # But not the other attributes nor b in elements that are not represented by the accessor:
+    assert not hasattr(db.get('el3'), 'b')
     if extra_elements:
         assert db.get('el4').get('b') == 7
     assert db.get('el1').get('a') == 10
@@ -167,6 +165,9 @@ def test_accessor(outer_is_instance, inner_is_instance, extra_elements):
         assert db.get('el4').get('e') == 23
 
     # Testing invalid attribute setting:
+    with pytest.raises(AttributeError) as err:
+        acc.b = {'el1': 5000, 'el3': 9000}
+    assert str(err.value) == "Attribute `b` not found in test element `el3`!"
     with pytest.raises(AttributeError) as err:
         acc.c = {'el1': -800}
     assert str(err.value) == "Attribute `c` not found in test element `el1`!"

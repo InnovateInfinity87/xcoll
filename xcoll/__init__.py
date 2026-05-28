@@ -20,6 +20,8 @@ from .particles_tree import ParticlesTree
 
 from .constants import particle_states, particle_state_names, interactions, interaction_names
 
+from .proxy import Proxy
+
 # Initialise FLUKA environment
 from .scattering_routines.fluka.wrapper import FlukaWrapper as _FlukaWrapper
 fluka = _FlukaWrapper()
